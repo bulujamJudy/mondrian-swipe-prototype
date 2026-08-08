@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mondrian Swipe Prototype</title>
+    <link rel="stylesheet" href="./src/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="studio">
+        <div class="panel">
+          <p class="eyebrow">Image to Interactive Partition</p>
+          <h1>Mondrian Swipe</h1>
+          <p class="intro">
+            Upload an image, then draw through color fields to split. Draw across or along black dividers to merge only when the selected cells can become one rectangle.
+          </p>
+
+          <div class="controls" aria-label="Artwork controls">
+            <label class="file-control">
+              <span>Upload image</span>
+              <input id="imageInput" type="file" accept="image/*">
+            </label>
+            <button id="sampleButton" type="button">Use sample</button>
+            <button id="undoButton" type="button">Undo</button>
+            <button id="resetButton" type="button">Reset</button>
+          </div>
+
+          <label class="stroke-control" for="strokeWidth">
+            <span>Stroke width</span>
+            <input id="strokeWidth" type="range" min="4" max="32" step="1" value="11">
+            <output id="strokeWidthValue" for="strokeWidth">11px</output>
+          </label>
+
+          <div class="readout" id="status">Load an image to begin.</div>
+        </div>
+
+        <div class="preview-strip">
+          <img id="sourcePreview" alt="Uploaded source preview">
+          <div>
+            <p class="label">Source map</p>
+            <p>The canvas samples color from the matching region of this image.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="canvas-wrap" aria-label="Interactive artwork">
+        <canvas id="artCanvas" width="1000" height="1000"></canvas>
+      </section>
+    </main>
+
+    <script src="./src/app.bundle.js"></script>
+  </body>
+</html>
